@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رسّام - حوّل كلماتك لصورة مجاناً</title>
+<meta name="description" content="اكتب وصف وهيتحول لصورة. مجاني وبدون تسجيل.">
+<meta name="theme-color" content="#130e29">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1527169045621990"
+     crossorigin="anonymous"></script>
+<style>:root{--bg:#0f0b1e;--fg:#f3efff;--mut:#a79fc6;--card:#1a1433;--line:#322a57;--inp:#120e26;--bar:#130e29;--ac:#a855f7;--grad:linear-gradient(135deg,#7c3aed,#ec4899)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Tahoma,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg);line-height:1.7;min-height:100vh}
+a{color:var(--ac)}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header.top{padding:14px 0;border-bottom:1px solid var(--line);background:var(--bar)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font-weight:800;font-size:1.25rem;color:var(--fg);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--grad);color:#fff;font-size:1.1rem}
+nav a{margin-inline-start:14px;text-decoration:none;color:var(--mut);font-size:.95rem}
+.hero{text-align:center;padding:34px 0 14px}
+.hero h1{margin:0 0 8px;font-size:clamp(1.6rem,5vw,2.5rem);line-height:1.3}
+.hero p{margin:0 auto;max-width:620px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+label{display:block;font-weight:700;margin:10px 0 6px}
+input,textarea,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--inp);color:var(--fg);font:inherit}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--ac);outline-offset:1px}
+button,.btn{cursor:pointer;border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:700;background:var(--grad);color:#fff;text-decoration:none;display:inline-block}
+button.sec,.btn.sec{background:transparent;color:var(--fg);border:1px solid var(--line)}
+button:disabled{opacity:.55;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.chip{padding:6px 13px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--fg);font-weight:600;cursor:pointer}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.ad-slot{margin:16px 0;min-height:0;text-align:center;overflow:hidden}
+.note{color:var(--mut);font-size:.9rem}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 34px;color:var(--mut);font-size:.9rem;text-align:center}
+footer a{margin:0 8px}
+.prose h2{margin-top:26px}.prose{padding-bottom:20px}
+.sr{position:absolute;left:-9999px}
+@media(max-width:560px){nav a{margin-inline-start:9px;font-size:.85rem}.card{padding:14px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="index.html"><b>🎨</b>رسّام</a><nav><a href="index.html">الرئيسية</a><a href="privacy.html">الخصوصية</a></nav></div></header>
+<main class="wrap">
+
+<section class="hero"><h1>🎨 حوّل كلماتك لصورة</h1><p>اكتب وصف الصورة اللي في خيالك، واختار الستايل، ودوس "ارسم". مجاني وبدون تسجيل.</p></section>
+<!-- ===== AD SLOT: top (يظهر بعد موافقة جوجل وإضافة رقم الوحدة في الأسفل) ===== -->
+<div class="ad-slot" data-slot="top"></div>
+<section class="card">
+<label for="p">وصف الصورة</label>
+<textarea id="p" placeholder="مثال: a cozy tea shop in old Cairo at night, warm lights, detailed illustration"></textarea>
+<p class="note">💡 الوصف بالإنجليزي بيدي نتيجة أدق من العربي.</p>
+<label>الستايل</label>
+<div class="row" id="styles"></div>
+<label>الشكل</label>
+<div class="row" id="sizes"></div>
+<div class="row" style="margin-top:16px"><button id="go">✨ ارسم</button><button class="sec" id="rnd">🎲 فكرة عشوائية</button><span class="note" id="cd"></span></div>
+</section>
+<section class="card" id="out" hidden>
+<div id="stage" style="text-align:center;min-height:120px"></div>
+<div class="row" id="acts" style="justify-content:center;margin-top:12px" hidden><a class="btn" id="dl" target="_blank" rel="noopener">⬇️ تحميل / فتح الصورة</a><button class="sec" id="again">🔁 نسخة تانية</button></div>
+</section>
+<!-- ===== AD SLOT: middle (يظهر بعد موافقة جوجل وإضافة رقم الوحدة في الأسفل) ===== -->
+<div class="ad-slot" data-slot="middle"></div>
+<section class="card"><h2 style="margin-top:0">آخر ما رسمته</h2><div class="grid" id="hist" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr))"></div><p class="note" id="he">لسه ما رسمتش حاجة. السجل بيتحفظ على جهازك بس.</p></section>
+<section class="card prose"><h2 style="margin-top:0">معلومات مهمة</h2>
+<ul><li>أقصى مقاس للصورة حوالي 768 بكسل، وفي علامة صغيرة بتظهر في ركن الصورة من الخدمة المشغّلة.</li>
+<li>الخدمة مجانية بحدّ للاستخدام: صورة كل 45 ثانية تقريباً لكل جهاز. لو ظهرت رسالة انتظار، استنى العداد وجرّب تاني.</li>
+<li>بعض الأوصاف بتترفض لأسباب أمان. الوصف بيتبعت لخدمة خارجية لإنشاء الصورة (التفاصيل في صفحة الخصوصية).</li>
+<li>أنت المسؤول عن استخدام الصور اللي تعملها. متكتبش أسماء أشخاص حقيقيين أو محتوى مخالف.</li></ul></section>
+<!-- ===== AD SLOT: bottom (يظهر بعد موافقة جوجل وإضافة رقم الوحدة في الأسفل) ===== -->
+<div class="ad-slot" data-slot="bottom"></div>
+</main>
+<footer><div class="wrap"><a href="index.html">الرئيسية</a> · <a href="privacy.html">سياسة الخصوصية</a><p>© 2026 رسّام</p></div></footer>
+<script>
+(function(){var C="ca-pub-1527169045621990",S={top:"",middle:"",bottom:""}; /* ضع رقم وحدة الإعلان (Ad unit ID) من AdSense بين علامتي التنصيص */
+document.querySelectorAll('.ad-slot').forEach(function(el){var id=S[el.dataset.slot];if(!id){el.hidden=true;return}
+el.innerHTML='<ins class="adsbygoogle" style="display:block" data-ad-client="'+C+'" data-ad-slot="'+id+'" data-ad-format="auto" data-full-width-responsive="true"></ins>';
+try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}})})();
+</script>
+<script>
+var STY=[["بدون","" ],["واقعي","photorealistic, detailed, natural light"],["أنمي","anime style, vibrant, clean lines"],["ألوان مائية","watercolor painting, soft colors"],["كرتون ثلاثي الأبعاد","3d cartoon render, cute, pixar-like lighting"],["فن رقمي","digital art, concept art, highly detailed"],["بكسل","pixel art, retro game style"],["رسم بالقلم","pencil sketch, black and white, detailed"]];
+var SZ=[["مربع",768,768],["طولي",640,896],["عرضي",896,640]];
+var IDEAS=["a lighthouse on a floating island, sunrise, fantasy illustration","a cat astronaut sitting on a camel in the desert, stars above","a futuristic Cairo skyline at dusk, neon lights","a tiny house inside a giant glass bottle, ocean waves","a mosque courtyard in the rain, reflections, peaceful mood","a robot gardener watering flowers on a rooftop"];
+var $=function(i){return document.getElementById(i)},si=0,zi=0,last=0,COOL=45;
+STY.forEach(function(s,i){var b=document.createElement('button');b.className='chip'+(i?'':' on');b.textContent=s[0];b.onclick=function(){si=i;[].forEach.call($('styles').children,function(c,j){c.classList.toggle('on',j==i)})};$('styles').appendChild(b)});
+SZ.forEach(function(s,i){var b=document.createElement('button');b.className='chip'+(i?'':' on');b.textContent=s[0];b.onclick=function(){zi=i;[].forEach.call($('sizes').children,function(c,j){c.classList.toggle('on',j==i)})};$('sizes').appendChild(b)});
+function hist(){try{return JSON.parse(localStorage.getItem('h')||'[]')}catch(e){return[]}}
+function drawHist(){var h=hist(),g=$('hist');g.innerHTML='';$('he').hidden=h.length>0;h.forEach(function(x){var a=document.createElement('a');a.href=x.u;a.target='_blank';a.rel='noopener';a.title=x.p;var im=new Image();im.src=x.u;im.loading='lazy';im.alt=x.p;im.style.cssText='width:100%;border-radius:10px;display:block';a.appendChild(im);g.appendChild(a)})}
+function tick(){var left=COOL-Math.floor((Date.now()-last)/1000);if(left>0){$('cd').textContent='تقدر ترسم تاني بعد '+left+' ثانية';$('go').disabled=true;setTimeout(tick,500)}else{$('cd').textContent='';$('go').disabled=false}}
+function gen(seed){var p=$('p').value.trim();if(!p){$('p').focus();return}
+var full=p+(STY[si][1]?', '+STY[si][1]:'');var z=SZ[zi];seed=seed||Math.floor(Math.random()*1e6);
+var u='https://image.pollinations.ai/prompt/'+encodeURIComponent(full)+'?width='+z[1]+'&height='+z[2]+'&seed='+seed+'&nologo=false';
+$('out').hidden=false;$('acts').hidden=true;$('stage').innerHTML='<p>⏳ جاري الرسم... ممكن ياخد لحد دقيقة</p>';
+last=Date.now();tick();$('go').disabled=true;
+var im=new Image();im.alt=p;im.style.cssText='max-width:100%;height:auto;border-radius:12px';
+im.onload=function(){$('stage').innerHTML='';$('stage').appendChild(im);$('dl').href=u;$('acts').hidden=false;var h=hist();h.unshift({u:u,p:p});localStorage.setItem('h',JSON.stringify(h.slice(0,12)));drawHist()};
+im.onerror=function(){$('stage').innerHTML='<p>⚠️ مقدرناش نجيب الصورة. غالباً وصلت للحد المجاني أو الخدمة مشغولة. استنى دقيقة وجرّب تاني.</p>';last=Date.now()-(COOL-15)*1000;tick()};
+im.src=u;window._seed=seed}
+$('go').onclick=function(){gen()};$('again').onclick=function(){gen()};
+$('rnd').onclick=function(){$('p').value=IDEAS[Math.floor(Math.random()*IDEAS.length)];$('p').focus()};
+drawHist();
+</script>
+</body>
+</html>
