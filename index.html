@@ -89,18 +89,23 @@ var $=function(i){return document.getElementById(i)},si=0,zi=0,last=0,COOL=45;
 STY.forEach(function(s,i){var b=document.createElement('button');b.className='chip'+(i?'':' on');b.textContent=s[0];b.onclick=function(){si=i;[].forEach.call($('styles').children,function(c,j){c.classList.toggle('on',j==i)})};$('styles').appendChild(b)});
 SZ.forEach(function(s,i){var b=document.createElement('button');b.className='chip'+(i?'':' on');b.textContent=s[0];b.onclick=function(){zi=i;[].forEach.call($('sizes').children,function(c,j){c.classList.toggle('on',j==i)})};$('sizes').appendChild(b)});
 function hist(){try{return JSON.parse(localStorage.getItem('h')||'[]')}catch(e){return[]}}
-function drawHist(){var h=hist(),g=$('hist');g.innerHTML='';$('he').hidden=h.length>0;h.forEach(function(x){var a=document.createElement('a');a.href=x.u;a.target='_blank';a.rel='noopener';a.title=x.p;var im=new Image();im.src=x.u;im.loading='lazy';im.alt=x.p;im.style.cssText='width:100%;border-radius:10px;display:block';a.appendChild(im);g.appendChild(a)})}
+function drawHist(){var h=hist(),g=$('hist');g.innerHTML='';$('he').hidden=h.length>0;h.forEach(function(x){var a=document.createElement('button');a.className='sec';a.style.cssText='padding:0;border-radius:10px;overflow:hidden;border:1px solid var(--line)';a.title=x.p+' (دوس عشان ترجع الوصف)';a.onclick=function(){$('p').value=x.p;scrollTo(0,0)};var im=new Image();im.src=x.t;im.alt=x.p;im.style.cssText='width:100%;display:block';a.appendChild(im);g.appendChild(a)})}
 function tick(){var left=COOL-Math.floor((Date.now()-last)/1000);if(left>0){$('cd').textContent='تقدر ترسم تاني بعد '+left+' ثانية';$('go').disabled=true;setTimeout(tick,500)}else{$('cd').textContent='';$('go').disabled=false}}
-function gen(seed){var p=$('p').value.trim();if(!p){$('p').focus();return}
-var full=p+(STY[si][1]?', '+STY[si][1]:'');var z=SZ[zi];seed=seed||Math.floor(Math.random()*1e6);
-var u='https://image.pollinations.ai/prompt/'+encodeURIComponent(full)+'?width='+z[1]+'&height='+z[2]+'&seed='+seed+'&nologo=false';
-$('out').hidden=false;$('acts').hidden=true;$('stage').innerHTML='<p>⏳ جاري الرسم... ممكن ياخد لحد دقيقة</p>';
+function msg(t){$('stage').innerHTML='<p>'+t+'</p>'}
+function gen(){var p=$('p').value.trim();if(!p){$('p').focus();return}
+var full=p+(STY[si][1]?', '+STY[si][1]:'');var z=SZ[zi],seed=Math.floor(Math.random()*1e6);
+var u='https://image.pollinations.ai/prompt/'+encodeURIComponent(full)+'?width='+z[1]+'&height='+z[2]+'&seed='+seed;
+$('out').hidden=false;$('acts').hidden=true;msg('⏳ جاري الرسم... ممكن ياخد لحد دقيقة');
 last=Date.now();tick();$('go').disabled=true;
-var im=new Image();im.alt=p;im.style.cssText='max-width:100%;height:auto;border-radius:12px';
-im.onload=function(){$('stage').innerHTML='';$('stage').appendChild(im);$('dl').href=u;$('acts').hidden=false;var h=hist();h.unshift({u:u,p:p});localStorage.setItem('h',JSON.stringify(h.slice(0,12)));drawHist()};
-im.onerror=function(){$('stage').innerHTML='<p>⚠️ مقدرناش نجيب الصورة. غالباً وصلت للحد المجاني أو الخدمة مشغولة. استنى دقيقة وجرّب تاني.</p>';last=Date.now()-(COOL-15)*1000;tick()};
-im.src=u;window._seed=seed}
-$('go').onclick=function(){gen()};$('again').onclick=function(){gen()};
+fetch(u).then(function(r){
+ if(r.status==402||r.status==429){var w=parseInt(r.headers.get('retry-after'))||45;last=Date.now()-(COOL-w)*1000;tick();msg('⏱️ الخدمة المجانية مشغولة أو وصلت للحد. جرّب تاني بعد '+w+' ثانية تقريباً.');return}
+ if(!r.ok||(r.headers.get('content-type')||'').indexOf('image')!=0){last=Date.now()-(COOL-15)*1000;tick();msg('⚠️ الصورة ماتعملتش (يمكن الوصف اترفض أو الخدمة واقفة). جرّب وصف تاني.');return}
+ return r.blob().then(function(b){var url=URL.createObjectURL(b);var im=new Image();im.alt=p;im.style.cssText='max-width:100%;height:auto;border-radius:12px';
+  im.onload=function(){$('stage').innerHTML='';$('stage').appendChild(im);$('dl').href=url;$('dl').download='rassam-'+seed+'.jpg';$('dl').textContent='⬇️ تحميل الصورة';$('acts').hidden=false;
+   try{var c=document.createElement('canvas'),k=160/im.naturalWidth;c.width=160;c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);var h=hist();h.unshift({t:c.toDataURL('image/jpeg',.7),p:p});localStorage.setItem('h',JSON.stringify(h.slice(0,10)));drawHist()}catch(e){}};
+  im.src=url})
+}).catch(function(){last=Date.now()-(COOL-15)*1000;tick();msg('⚠️ مفيش اتصال بالخدمة. اتأكد من النت وجرّب تاني.')})}
+$('go').onclick=gen;$('again').onclick=gen;
 $('rnd').onclick=function(){$('p').value=IDEAS[Math.floor(Math.random()*IDEAS.length)];$('p').focus()};
 drawHist();
 </script>
